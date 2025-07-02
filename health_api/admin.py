@@ -1,0 +1,21 @@
+from django.contrib import admin
+from .models import *
+
+admin.site.register(User)
+admin.site.register(Address)
+admin.site.register(Contact)
+admin.site.register(Credentials)
+admin.site.register(InsuranceProvider)
+admin.site.register(Policy)
+admin.site.register(Patient)
+admin.site.register(ActivePolicies)
+admin.site.register(MedicalHistory)
+admin.site.register(GovtScheme)
+admin.site.register(SchemeEligibility)
+admin.site.register(Doctor)
+admin.site.register(Hospital)
+admin.site.register(HospitalDoctorAffiliation)
+admin.site.register(Appointment)
+admin.site.register(Claim)
+admin.site.register(Document)
+admin.site.register(MedicalRecord)

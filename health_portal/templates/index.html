@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Portal - Login & Register</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to Health Portal</h1>
+                <p>Your one-stop solution for healthcare management</p>
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-user-md"></i>
+                        <span>Find Doctors</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-hospital"></i>
+                        <span>Book Appointments</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Manage Records</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Container -->
+        <div class="auth-container">
+            <div class="container">
+                <div class="tabs">
+                    <div class="tab active" data-form="login-container">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </div>
+                    <div class="tab" data-form="register-container">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Register</span>
+                    </div>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login-container" class="form-container active">
+                    <h2>Welcome Back!</h2>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="username">
+                                <i class="fas fa-user"></i>
+                                Username
+                            </label>
+                            <input type="text" id="username" name="username" required placeholder="Enter your username">
+                        </div>
+                        <div class="input-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="password" name="password" required placeholder="Enter your password">
+                                <i class="fas fa-eye toggle-password"></i>
+                            </div>
+                        </div>
+                        <div class="error-message" id="login-error"></div>
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Login</span>
+                            <span class="loading-icon" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Registration Form -->
+                <div id="register-container" class="form-container">
+                    <h2>Create Account</h2>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label for="govt-id">
+                                <i class="fas fa-id-card"></i>
+                                Government ID
+                            </label>
+                            <input type="text" id="govt-id" name="govt-id" required placeholder="Enter your government ID">
+                        </div>
+                        <div class="input-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i>
+                                Full Name
+                            </label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="input-group">
+                            <label for="role">
+                                <i class="fas fa-user-tag"></i>
+                                Role
+                            </label>
+                            <select id="role" name="role" required>
+                                <option value="">Select Role</option>
+                                <option value="Patient">Patient</option>
+                                <option value="Doctor">Doctor</option>
+                                <option value="Hospital">Hospital</option>
+                                <option value="Insurance_Provider">Insurance Provider</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-username">
+                                <i class="fas fa-user"></i>
+                                Username
+                            </label>
+                            <input type="text" id="reg-username" name="reg-username" required placeholder="Choose a username">
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="reg-password" name="reg-password" required placeholder="Create a password">
+                                <i class="fas fa-eye toggle-password"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Basic Optional Fields -->
+                        <div class="additional-fields">
+                            <div class="input-group">
+                                <label for="dob">
+                                    <i class="fas fa-calendar"></i>
+                                    Date of Birth
+                                </label>
+                                <input type="date" id="dob" name="dob">
+                            </div>
+                            <div class="input-group">
+                                <label for="gender">
+                                    <i class="fas fa-venus-mars"></i>
+                                    Gender
+                                </label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Contact Information -->
+                            <div class="input-group">
+                                <label for="mobile">
+                                    <i class="fas fa-phone"></i>
+                                    Mobile
+                                </label>
+                                <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number">
+                            </div>
+                            <div class="input-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    Email
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email address">
+                            </div>
+                            
+                            <!-- Address Fields -->
+                            <div class="input-group">
+                                <label for="street">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Street
+                                </label>
+                                <input type="text" id="street" name="street" placeholder="Enter your street address">
+                            </div>
+                            <div class="input-group">
+                                <label for="city">
+                                    <i class="fas fa-city"></i>
+                                    City
+                                </label>
+                                <input type="text" id="city" name="city" placeholder="Enter your city">
+                            </div>
+                            <div class="input-group">
+                                <label for="state">
+                                    <i class="fas fa-map"></i>
+                                    State
+                                </label>
+                                <input type="text" id="state" name="state" placeholder="Enter your state">
+                            </div>
+                            <div class="input-group">
+                                <label for="zip-code">
+                                    <i class="fas fa-map-pin"></i>
+                                    Zip Code
+                                </label>
+                                <input type="text" id="zip-code" name="zip-code" placeholder="Enter your zip code">
+                            </div>
+                        </div>
+                        
+                        <!-- Doctor-specific fields -->
+                        <div id="doctor-fields" class="role-specific">
+                            <div class="additional-fields">
+                                <div class="input-group">
+                                    <label for="specialization">
+                                        <i class="fas fa-stethoscope"></i>
+                                        Specialization
+                                    </label>
+                                    <input type="text" id="specialization" name="specialization" placeholder="Enter your specialization">
+                                </div>
+                                <div class="input-group">
+                                    <label for="license-number">
+                                        <i class="fas fa-id-badge"></i>
+                                        License Number
+                                    </label>
+                                    <input type="text" id="license-number" name="license-number" placeholder="Enter your license number">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Hospital-specific fields -->
+                        <div id="hospital-fields" class="role-specific">
+                            <div class="additional-fields">
+                                <div class="input-group">
+                                    <label for="expertise">
+                                        <i class="fas fa-hospital"></i>
+                                        Expertise
+                                    </label>
+                                    <input type="text" id="expertise" name="expertise" placeholder="Enter hospital expertise">
+                                </div>
+                                <div class="input-group">
+                                    <label for="beds">
+                                        <i class="fas fa-procedures"></i>
+                                        Number of Beds
+                                    </label>
+                                    <input type="number" id="beds" name="beds" min="0" placeholder="Enter number of beds">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="error-message" id="register-error"></div>
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Register</span>
+                            <span class="loading-icon" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Message Container -->
+    <div id="success-container" class="success-container">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 id="success-message">Operation Successful!</h2>
+    </div>
+    
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html> 
